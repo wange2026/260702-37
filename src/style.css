@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 大地色系CSS变量定义 */
+:root {
+  --color-ocher: #8B4513;
+  --color-beige: #F5E6D3;
+  --color-dark-brown: #3E2723;
+  --color-forest-green: #2E7D32;
+  --color-sunset-orange: #E65100;
+  --color-lake-blue: #0277BD;
+  --color-lavender-purple: #6A1B9A;
+
+  /* 字体设置 */
+  font-family:
+    'Noto Sans SC',
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica,
+    Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  line-height: 1.5;
+  font-weight: 400;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 手写字体样式类 */
+.font-handwriting {
+  font-family: 'Ma Shan Zheng', cursive;
+}
+
+/* 石头纹理背景 */
+.stone-texture-bg {
+  background-color: var(--color-beige);
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(139, 69, 19, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(62, 39, 35, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(139, 69, 19, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(62, 39, 35, 0.04) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: auto, auto, auto, auto, 200px 200px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+
+/* 自定义滚动条 - Webkit浏览器 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-beige);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-ocher);
+  border-radius: 5px;
+  border: 2px solid var(--color-beige);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-dark-brown);
+}
+
+/* 自定义滚动条 - Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ocher) var(--color-beige);
+}
+
+/* 自定义按钮基础样式类 */
+@layer components {
+  .btn-stone {
+    @apply px-6 py-3 rounded-lg font-noto-sans font-medium transition-all duration-300
+           cursor-pointer border-2 border-ocher/30 shadow-md;
+  }
+
+  .btn-primary {
+    @apply btn-stone bg-ocher text-beige hover:bg-dark-brown hover:shadow-lg
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply btn-stone bg-beige text-dark-brown hover:bg-ocher/20 hover:shadow-md;
+  }
+
+  .btn-outline {
+    @apply btn-stone bg-transparent text-ocher border-ocher hover:bg-ocher hover:text-beige;
+  }
+
+  .btn-green {
+    @apply btn-stone bg-forest-green text-white border-forest-green/30 hover:bg-forest-green/90 hover:shadow-lg;
+  }
+
+  .btn-orange {
+    @apply btn-stone bg-sunset-orange text-white border-sunset-orange/30 hover:bg-sunset-orange/90 hover:shadow-lg;
+  }
+
+  .btn-blue {
+    @apply btn-stone bg-lake-blue text-white border-lake-blue/30 hover:bg-lake-blue/90 hover:shadow-lg;
+  }
+
+  .btn-purple {
+    @apply btn-stone bg-lavender-purple text-white border-lavender-purple/30 hover:bg-lavender-purple/90 hover:shadow-lg;
+  }
+}
+
+/* 自定义面板样式类 */
+@layer components {
+  .panel-stone {
+    @apply bg-beige/95 backdrop-blur-sm rounded-2xl shadow-xl border-2 border-ocher/20 p-6;
+  }
+
+  .panel-card {
+    @apply bg-white/90 backdrop-blur-sm rounded-xl shadow-lg border border-dark-brown/10 p-4
+           hover:shadow-xl transition-shadow duration-300;
+  }
+
+  .panel-bordered {
+    @apply bg-beige/80 rounded-xl shadow-md border-4 border-dashed border-ocher/40 p-6;
+  }
+
+  .panel-dark {
+    @apply bg-dark-brown/90 backdrop-blur-sm rounded-2xl shadow-xl border border-ocher/30 p-6 text-beige;
+  }
+}
+
+/* 选择文本颜色 */
+::selection {
+  background-color: var(--color-ocher);
+  color: var(--color-beige);
+}
